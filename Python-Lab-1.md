@@ -140,7 +140,7 @@ plt.legend()
 
 For the second plot it simply asked for a sin and cos plot.
 
-'''python
+```python
 theta = np.linspace(0,2*pi,100)
 y=np.sin(theta)
 x=np.cos(theta)
