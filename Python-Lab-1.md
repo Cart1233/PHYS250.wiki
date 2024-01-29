@@ -10,13 +10,13 @@ In this lab, I created a series of loops, lists, conditionals, functions and plo
 
 For the first function problem, it asked to create to convert feet to miles and return miles.
 
-'''python
+```python
 def feet2miles(feet=100):
   """This function takes in a feet to miles calculation and returns miles"""
   miles=feet/5280
   return miles
 
-'''
+```
 
 
 ##Conditionals
