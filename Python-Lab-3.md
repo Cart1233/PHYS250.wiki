@@ -18,4 +18,4 @@ A Taylor expansion is a math technique used to approximate a function using a po
 
 ## Euler Method
 
-The Euler Method is a numerical technique used to approximate the solution of an ordinary differential equation (ODE) with an initial value problem. $y_n_+_1=y_n+h*f(x_n,y_n)$
+The Euler Method is a numerical technique used to approximate the solution of an ordinary differential equation (ODE) with an initial value problem. $y_[n+1]=y_n+h*f(x_n,y_n)$
