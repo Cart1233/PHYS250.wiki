@@ -1,12 +1,12 @@
-#Goal
+# Goal
 
 The goal of this lab was to review important concepts in python like loops and lists, functions, conditionals, and plotting.
 
-#Overview
+# Overview
 
 In this lab, I created a series of loops, lists, conditionals, functions and plots as a review for future python use.
 
-##Functions
+## Functions
 
 For the first function problem, it asked to create to convert feet to miles and return miles.
 
@@ -26,7 +26,7 @@ print(myfeet)
 ```
 
 
-##Conditionals
+## Conditionals
 
 The first conditional question asked to test which of the given multiples were larger and to print it to the screen.
 
@@ -45,7 +45,7 @@ elif prod1==prod2:
 
 The rest were all similar.
 
-##Loops + Lists
+## Loops + Lists
 
 The loops were mostly straightforward and asked things like the print the even numbers between 0-10.
 
@@ -97,7 +97,7 @@ print(mystring)
 For the lists portion it was all very straightforward questions.
 
 
-#Graphs and Figures
+# Graphs and Figures
 
 For our first plot we were asked to make figures of acceleration vs time, velocity vs time, and position vs time. We needed to find all their respective equations and use them to plot. For time I gave it 100 values ranging from 0-5 to make the figures.
 
