@@ -51,4 +51,33 @@ Finally we called our function so that we would be able to graph our results.
 ```python
 v_x_calc,v_y_calc,x_calc,y_calc,t_calc=calculate(x0,y0,v0x,v0y,dt,myB2,m)
 ```
-# Graphs and Plots
+## Graphs and Plots
+After obtaining all the data from our Euler method functions we were able to make plots of position and velocity vs time using the following pot code,
+```python
+# plot your results
+plt.subplot(2,2,4)
+plt.plot(t_calc,v_x_calc,'m-',label='Velocity in the x vs Time',)
+plt.xlabel('Time(s)')
+plt.ylabel('Velocity(m/s)')
+plt.legend()
+
+plt.subplot(2,2,3)
+plt.plot(t_calc,v_y_calc,'r-',label='Velocity in the y vs Time' )
+plt.xlabel('Time(s)')
+plt.ylabel('Velocity(m/s)')
+plt.legend()
+
+
+plt.subplot(2,2,2)
+plt.plot(t_calc,x_calc,'g-',label='x-Position vs Time')
+plt.xlabel('Time(s)')
+plt.ylabel('Position(m)')
+plt.legend()
+
+plt.subplot(2,2,1)
+plt.plot(t_calc,y_calc,'b-',label='y-Position vs Time')
+plt.xlabel('Time(s)')
+plt.ylabel('Position(m)')
+plt.legend()
+``` 
+which makes 4 different subplots for each velocity and position. The graphs looked as so
