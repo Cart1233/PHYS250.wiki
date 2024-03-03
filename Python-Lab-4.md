@@ -81,3 +81,6 @@ plt.ylabel('Position(m)')
 plt.legend()
 ``` 
 which makes 4 different subplots for each velocity and position. The graphs looked as so
+```python
+![image](https://github.com/Cart1233/PHYS250/assets/156952415/e8cab0e4-d5f9-4803-a26d-a51e5ebb6d6d)
+```
