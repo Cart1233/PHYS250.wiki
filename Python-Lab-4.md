@@ -80,6 +80,26 @@ plt.xlabel('Time(s)')
 plt.ylabel('Position(m)')
 plt.legend()
 ``` 
-which makes 4 different subplots for each velocity and position. The graphs looked as so
+which makes 4 different subplots for each velocity and position. The graphs looked as so.
 ![image](https://github.com/Cart1233/PHYS250/assets/156952415/e8cab0e4-d5f9-4803-a26d-a51e5ebb6d6d)
 
+We then made a graph of y vs x values with different starting angles by making a loop and running it through the different $\Theta$ values.
+```python
+theta0_deg = np.arange(15,90,15)
+
+plt.figure()
+for theta in theta0_deg:
+  theta01=np.radians(theta)
+
+  v0x=v0*np.cos(theta01)
+  v0y=v0*np.sin(theta01)
+
+  v_x_calc,v_y_calc,x_calc,y_calc,t_calc=calculate(x0,y0,v0x,v0y,dt,myB2,m)
+
+  plt.plot(x_calc,y_calc,label=r"$\theta ={}^\circ$".format(theta))
+  plt.xlabel('x')
+  plt.ylabel('y')
+  plt.legend()
+```
+This gave the following results.
+![image](https://github.com/Cart1233/PHYS250/assets/156952415/54b01360-c3f0-4426-9fb3-bc3efc51adda)
