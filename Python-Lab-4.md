@@ -103,3 +103,6 @@ for theta in theta0_deg:
 ```
 This gave the following results.
 ![image](https://github.com/Cart1233/PHYS250/assets/156952415/54b01360-c3f0-4426-9fb3-bc3efc51adda)
+
+# Summary Questions
+The ranges vary for each launch angle, with 75 degrees going the shortest in the x direction and 30 degrees just nudging ahead of 45 degrees. The higher the launch angle the higher the projectile will travel in the y direction, but the x distance reaches its maximum at the mid-range of the angles.
