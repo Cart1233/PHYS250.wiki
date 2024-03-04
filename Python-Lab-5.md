@@ -230,4 +230,4 @@ t_calc1,pos_calc1,vel_calc1=euler_cromer_calculate(t,pos,vel,k,m,dt)
 We then plotted our Euler-Cromer and our Euler plots side by side in order to compare them.
 ![image](https://github.com/Cart1233/PHYS250/assets/156952415/f623c0a5-1754-4992-b652-4e6eddf6aa32)
 
-By observing these we can clearly see that the Eulor-Cromer conserves energy while the Euler does not.
+By observing these we can clearly see that the Euler-Cromer conserves energy while the Euler does not.
