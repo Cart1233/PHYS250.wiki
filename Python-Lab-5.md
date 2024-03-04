@@ -40,4 +40,136 @@ To start we made a plot of position vs time which as shown below.
 ![image](https://github.com/Cart1233/PHYS250/assets/156952415/a9bc4c51-a7f7-496c-a09e-57cc1a2a6843)
 We estimated our amplitude and period to be .82m and 1.2s, respectively, by looking at our plot and roughly estimating where they appeared to be. 
 
-We had to calculate $\omega$ using the equation $\omega=\frac{2\pi}{T}$
+We had to calculate $\omega$ using the equation $\omega=\frac{2\pi}{T}$. We used this to get our analytic solution.
+
+To determine our analytical solution we created a function to calculate it.
+```python
+def calc_sho(A,omega,phi,t):
+  """This function takes in variables A, omega, phi, and t and returns position for the spring"""
+  position= A*np.cos(omega*t-phi)
+
+  return position
+```
+We used trial and error to find the right $\phi$ value, which was found to be $\pi$. and plotted the analytic solution with our data.
+![image](https://github.com/Cart1233/PHYS250/assets/156952415/90e9149e-98d9-4466-850a-400633151a3d)
+
+We found our k to be 2.4, our $x_0$ to be -.1, and our $v_i$ to be -.07
+
+# Part 2: Using the Euler method
+## Functions
+
+First we wrote a function to calculate acceleration.
+```python
+def acceleration(k,m,dx):
+  """
+  description:This equation calculates acceleration using Hooke's law
+
+  parameters:Spring constant (k), mass (m), displacement from equilibrium (dx)
+
+  return: acceleration
+
+
+  """
+  # your code here
+  a=(-k/m)*dx
+  return a
+```
+We then wrote a function to initialize time, position and velocity arrays.
+```python
+def initialize(x0,v0,tmax,dt):
+  """
+  description: This function calculates the number of the time steps, and creates arrays for time, position, and velocity
+
+  parameters: Initial x position (x0), intital velocity (v0), total time(tmax), and time steps (dt)
+
+  return: Time array, position array, velocity array
+
+
+  """
+  nsteps=int(tmax/dt)
+  pos=np.zeros(nsteps)
+  vel=np.zeros(nsteps)
+  time=np.zeros(nsteps)
+  pos[0]=x0
+  vel[0]=v0
+
+  return time, pos, vel
+```
+We then wrote a function to calculate our Euler solution.
+```python
+def calculate(time,pos,vel,k,m,dt):
+  """
+  description: Calculates velocity time and position arrays
+
+  parameters: Time (s), position (m), velocity (m/s), spring constant (k), mass (kg), time steps (dt)
+
+  return:Time, position, velocity arrays
+  """
+
+  # your code here
+  for i in range(1,len(pos)):
+    pos[i]=pos[i-1]+vel[i-1]*dt
+    vel[i]=vel[i-1]+acceleration(k,m,pos[i-1])*dt
+    time[i]=time[i-1]+dt
+
+  return time, pos, vel
+```
+## Main Function
+
+In the main function we assign variables with their respective values, and call our initialize and calculate functions in order to make our plot. 
+```python
+# define the values for the initial position and velocity
+# use the values you determined from Part 1
+x0 =-.1
+vx0 =-.07
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A =.1
+m =.1
+k =2.4
+
+# Enter the period you determined from Part 1
+T =1.28
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax =5*T
+
+
+# call initialize
+
+t,pos,vel=initialize(x0,vx0,tmax,dt)
+
+# call calculate
+t_calc,pos_calc,vel_calc=calculate(t,pos,vel,k,m,dt)
+
+# plot position versus time
+# set the figure size to (8,6)
+
+plt.figure()
+plt.plot(t_calc,pos_calc,label='Motion of mass on a spring')
+plt.title('Position vs Time')
+plt.xlabel('Time (s)')
+plt.ylabel('Position (m)')
+```
+We then overplot this with our analytical solution function.
+```python
+def calc_sho(A,omega,phi,t):
+  """This function takes in variables A, omega, phi, and t and returns position for the spring"""
+  position= A*np.cos(omega*t-phi)
+
+  return position
+T = 1.28
+omega = np.pi*2/T
+phi = np.pi
+A = .1
+x_predict=calc_sho(A,omega,phi,t_calc)
+plt.plot(t_calc,x_predict,label='Analytic Solution')
+plt.legend()
+```
+The final plot looks as follows.
+![image](https://github.com/Cart1233/PHYS250/assets/156952415/b586d85a-6e0a-4424-913d-902fffbc84e5)
+## Conservation of energy
+For a one-dimensional oscillator that is moving only in the x direction, the total energy is:
+$E=\frac{1}{2}mv_x^2 +\frac{1}{2}kx^2$
