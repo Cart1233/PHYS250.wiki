@@ -173,3 +173,61 @@ The final plot looks as follows.
 ## Conservation of energy
 For a one-dimensional oscillator that is moving only in the x direction, the total energy is:
 $E=\frac{1}{2}mv_x^2 +\frac{1}{2}kx^2$
+We then used the equation to plot energy vs time which gave us the following.
+![image](https://github.com/Cart1233/PHYS250/assets/156952415/20352efd-9b0f-4f63-9633-deffde48c4fd)
+This shows that the Euler solution does not conserve energy, and that the Euler method is not a good approach for modeling oscillatory motion.
+
+## Euler-Cromer solution
+For this we made a new function for the Euler-Cromer calculation.
+```python
+def euler_cromer_calculate(time,pos,vel,k,m,dt):
+  """
+  description: Calculates velocity time and position arrays
+
+  parameters: Time (s), position (m), velocity (m/s), spring constant (k), mass (kg), time steps (dt)
+
+  return:Time, position, velocity arrays
+  """
+  for i in range(1,len(pos)):
+    pos[i]=pos[i-1]+vel[i]*dt
+    vel[i]=vel[i-1]+acceleration(k,m,pos[i-1])*dt
+    time[i]=time[i-1]+dt
+  return time, pos, vel
+```
+The difference is in the position array, which loops over the same velocity as position instead of 1 before it.
+
+We then called our Eulor-Cromer function.
+```python
+# copy your main function cell from above
+# call euler_cromer_calculate instead of calculate
+
+# define the values for the initial position and velocity
+# use the values you determined from Part 1
+x0 =-.1
+vx0 =-.07
+
+# set the amplitude, mass and spring constant to the values from Part 1
+A =.1
+m =.1
+k =2.4
+
+# Enter the period you determined from Part 1
+T =1.28
+# set the time step to a small fraction of the period
+dt = T/100
+
+# set tmax to 5x the period
+tmax =5*T
+
+
+# call initialize
+
+t,pos,vel=initialize(x0,vx0,tmax,dt)
+
+# call calculate
+t_calc1,pos_calc1,vel_calc1=euler_cromer_calculate(t,pos,vel,k,m,dt)
+```
+We then plotted our Euler-Cromer and our Euler plots side by side in order to compare them.
+![image](https://github.com/Cart1233/PHYS250/assets/156952415/f623c0a5-1754-4992-b652-4e6eddf6aa32)
+
+By observing these we can clearly see that the Eulor-Cromer conserves energy while the Euler does not.
