@@ -109,7 +109,7 @@ We then used the Euler method for the following plots.
 ## Adapted model
 
 The following code shows the model of motion for the planet Venus to show that it works for any planet.
-'''python
+```python
 def make_plots(time,x,y,vx,vy):
   """This function will plot all of our arrays"""
   plt.figure(figsize=(15,4))
